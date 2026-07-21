@@ -144,6 +144,8 @@ const STATE = {
   ttsRate: 1.0,
   currentAudio: null,
   suppressAutoPlay: false,  // set when navigating backward
+  onlyMyLines: false,       // when true, rehearsal skips straight from one of your lines to the next
+  playback: { status: 'idle' },  // 'idle' | 'playing' | 'paused' -- for the "Play line" button
 };
 
 // ---------- Voices (system fallback only) ----------
@@ -357,6 +359,7 @@ function stopAllPlayback() {
   stopListening();
   stopAudio();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  STATE.playback = { status: 'idle' };
 }
 
 // Go back ONE line in the rehearse view. Suppresses auto-play so we don't
@@ -429,15 +432,13 @@ function renderPickCharacter() {
   const characters = charactersIn(STATE.production);
   const card = h('div', {class:'card'},
     h('h2', {}, 'Your character'),
-    h('p', {}, 'Tap the character you’ll be playing. Number = how many lines they have.')
+    h('p', {}, 'Tap the character you’ll be playing — that takes you straight to the next step. Number = how many lines they have.')
   );
   const list = h('div', {class:'list'});
   characters.forEach(([name, count]) => {
     const it = h('div', {class:'item', onclick: ()=>{
       STATE.character = name;
-      list.querySelectorAll('.item').forEach(e=>e.classList.remove('selected'));
-      it.classList.add('selected');
-      nextBtn.disabled = false;
+      go('pickDiff');
     }},
       h('span', {class:'name'}, name),
       h('span', {class:'count'}, count + ' line' + (count===1?'':'s'))
@@ -446,9 +447,6 @@ function renderPickCharacter() {
   });
   card.appendChild(list);
   r.appendChild(card);
-  const nextBtn = h('button', {class:'btn', onclick: ()=> go('pickDiff') }, 'Continue');
-  nextBtn.disabled = true;
-  r.appendChild(nextBtn);
 }
 
 // ---------- PICK DIFFICULTY ----------
@@ -492,8 +490,28 @@ function renderPickDifficulty() {
     h('p', {class:'small'}, 'How fast the app speaks other characters’ lines.')
   ));
 
+  r.appendChild(h('div', {class:'card lines-mode-card'},
+    h('h2', {}, 'What to rehearse'),
+    h('div', {class:'toggle-row lines-mode-row'},
+      h('div', {class:'pill' + (!STATE.onlyMyLines?' selected':''), onclick:(e)=>{
+        STATE.onlyMyLines = false;
+        e.currentTarget.parentElement.querySelectorAll('.pill').forEach(el=>el.classList.remove('selected'));
+        e.currentTarget.classList.add('selected');
+      }}, 'Full script'),
+      h('div', {class:'pill' + (STATE.onlyMyLines?' selected':''), onclick:(e)=>{
+        STATE.onlyMyLines = true;
+        e.currentTarget.parentElement.querySelectorAll('.pill').forEach(el=>el.classList.remove('selected'));
+        e.currentTarget.classList.add('selected');
+      }}, 'My lines only')
+    ),
+    h('p', {class:'small'}, 'Full script plays everyone’s lines and directions in order. My lines only skips straight from one of ' + STATE.character + '’s lines to the next.')
+  ));
+
   r.appendChild(h('button', {class:'btn', onclick: ()=> {
       STATE.flat = buildFlatItems(STATE.production);
+      if (STATE.onlyMyLines) {
+        STATE.flat = STATE.flat.filter(it => it.type === 'line' && it.character === STATE.character);
+      }
       const chars = charactersIn(STATE.production).map(x=>x[0]);
       STATE.charVoices = pickVoicesForCharacters(chars);
       STATE.idx = 0;
@@ -536,13 +554,14 @@ function renderRehearse() {
     r.appendChild(h('button', {class:'btn', onclick: advance}, 'Next ›'));
   }
   else if (item.type === 'line' && !isYou) {
-    const speakBtn = h('button', {class:'btn', onclick: ()=>playOther(item, speakBtn)}, '▶ Play line');
+    STATE.playback = { status: 'idle' };
+    const speakBtn = h('button', {class:'btn', onclick: ()=>togglePlayback(item, speakBtn)}, '▶ Play line');
     const skipBtn  = h('button', {class:'btn secondary', onclick: advance}, 'Skip ›');
     r.appendChild(speakBtn);
     r.appendChild(skipBtn);
     // Auto-play unless we just stepped backward
     if (!STATE.suppressAutoPlay) {
-      setTimeout(()=> playOther(item, speakBtn), 200);
+      setTimeout(()=> startPlayback(item, speakBtn), 200);
     }
     STATE.suppressAutoPlay = false;
   }
@@ -656,17 +675,59 @@ function reveal(item) {
   });
 }
 
-async function playOther(item, btn) {
-  if (btn) btn.textContent = '■ Playing…';
+// Tap the button: start it the first time, pause it if it's playing,
+// resume it (from where it left off, if the platform allows) if it's paused.
+function togglePlayback(item, btn) {
+  const status = STATE.playback.status;
+  if (status === 'playing') {
+    pausePlayback(btn);
+  } else if (status === 'paused') {
+    resumePlayback(item, btn);
+  } else {
+    startPlayback(item, btn);
+  }
+}
+
+function pausePlayback(btn) {
+  if (STATE.currentAudio) {
+    try { STATE.currentAudio.pause(); } catch(e){}
+  } else if ('speechSynthesis' in window && speechSynthesis.speaking) {
+    speechSynthesis.pause();
+  }
+  STATE.playback.status = 'paused';
+  if (btn) btn.textContent = '▶ Resume';
+}
+
+function resumePlayback(item, btn) {
+  if (STATE.currentAudio) {
+    const p = STATE.currentAudio.play();
+    if (p && typeof p.catch === 'function') p.catch(()=>{});
+    STATE.playback.status = 'playing';
+    if (btn) btn.textContent = '■ Pause';
+  } else if ('speechSynthesis' in window && speechSynthesis.paused) {
+    speechSynthesis.resume();
+    STATE.playback.status = 'playing';
+    if (btn) btn.textContent = '■ Pause';
+  } else {
+    // Nothing to resume (browser dropped it) -- start over from the beginning of this line.
+    startPlayback(item, btn);
+  }
+}
+
+async function startPlayback(item, btn) {
+  STATE.playback = { status: 'playing' };
+  if (btn) btn.textContent = '■ Pause';
   let played = false;
   if (item.audioFile) {
     played = await playAudioFile(item.audioFile);
   }
   if (!played) {
+    STATE.currentAudio = null;
     const voice = STATE.charVoices[item.character];
     const toSpeak = stripParentheticals(item.text);
     await speak(toSpeak, voice);
   }
+  STATE.playback = { status: 'idle' };
   if (btn) btn.textContent = '▶ Play again';
   if (STATE.autoAdvance) advance();
 }
