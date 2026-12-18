@@ -111,6 +111,9 @@ VOICES = {
     "Lust":                      "en-US-SteffanNeural",   # smooth, glib male
     "Greed":                     "en-GB-ThomasNeural",    # eager, grasping male
     "Wrath":                     "en-NG-AbeoNeural",      # loud, booming male
+
+    # ----- Passion Rev 3 -----
+    "Joseph of Arimathea":       "en-IE-ConnorNeural",    # gentle, dignified male
 }
 DEFAULT_VOICE = "en-US-GuyNeural"
 
