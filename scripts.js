@@ -1451,13 +1451,12 @@ window.SCRIPTS = {
         "items": [
           {
             "type": "direction",
-            "text": "Once the Retreatants are in place, the scene begins with Mary, John and woman sitting up in front of the cross"
+            "text": "Once the Retreatants are in place, the scene begins with Mary, John and woman sitting up in front of the cross. Pilate is also in the Crowd watching the crucifixion along with Joseph of Arimathea and 4 men with a mat (to carry Jesus)."
           },
           {
             "type": "line",
             "character": "Roman Guards",
-            "text": "(just to the side of the cross, circled up examining the purple cloth that was on Jesus in scene 4) This is a fine piece of Linen; let's not split it up between us, but let's cast lots for it...the winner takes it all.",
-            "audioFile": "audio/passion/0123_roman_guards.mp3"
+            "text": "(just to the side of the cross, circled up examining the purple cloth that was on Jesus in scene 4) This is a fine piece of Linen; let's not split it up between us, but let's cast lots for it...the winner takes it all."
           },
           {
             "type": "direction",
@@ -1466,70 +1465,69 @@ window.SCRIPTS = {
           {
             "type": "line",
             "character": "Caiaphas and Crowd",
-            "text": "(shouting at Jesus, throwing their arms at Him in disgust) You were going to destroy the temple in 3 days and rebuild it...then save yourself. If you are the Son of God, come down off the cross and save yourself. He saved others but He can't save Himself...doesn't look much like a king to me. If He is the Son of God, come down off that cross then we'll know you're the Son of God.",
-            "audioFile": "audio/passion/0124_caiaphas_and_crowd.mp3"
+            "text": "(shouting at Jesus, throwing their arms at Him in disgust) You were going to destroy the temple in 3 days and rebuild it...then save yourself. If you are the Son of God, come down off the cross and save yourself. He saved others but He can't save Himself...doesn't look much like a king to me. If He is the Son of God, come down off that cross then we'll know you're the Son of God."
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(looking down at His mom and John) Woman, here is your son and here is your mother.",
-            "audioFile": "audio/passion/0125_jesus.mp3"
+            "text": "(looking down at His mom and John) Woman, here is your son and here is your mother."
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(head lifted) Father forgive them, for they know not what they do.",
-            "audioFile": "audio/passion/0126_jesus.mp3"
+            "text": "(head lifted) Father forgive them, for they know not what they do."
           },
           {
             "type": "line",
             "character": "Thief #2",
-            "text": "(shouting sarcastically) Are you not the Christ? Save yourself and us!",
-            "audioFile": "audio/passion/0127_thief_2.mp3"
+            "text": "(shouting sarcastically) Are you not the Christ? Save yourself and us!"
           },
           {
             "type": "line",
             "character": "Thief #1",
-            "text": "(Responding to Thief # 2) Do you not even fear God? We are suffering justly, for we are receiving what we deserve for our deeds; this man has done nothing wrong. (to Jesus) Jesus, remember me when You come into Your Kingdom!",
-            "audioFile": "audio/passion/0128_thief_1.mp3"
+            "text": "(Responding to Thief # 2) Do you not even fear God? We are suffering justly, for we are receiving what we deserve for our deeds; this man has done nothing wrong. (to Jesus) Jesus, remember me when You come into Your Kingdom!"
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(to Thief # 1) Truly I say to you, today you shall be with Me in Paradise! (pauses, looks up) My God, My God, why have you forsaken me?",
-            "audioFile": "audio/passion/0129_jesus.mp3"
+            "text": "(to Thief # 1) Truly I say to you, today you shall be with Me in Paradise! (pauses, looks up) My God, My God, why have you forsaken me?"
           },
           {
             "type": "line",
             "character": "Someone in the Crowd",
-            "text": "He is calling for Elijah!",
-            "audioFile": "audio/passion/0130_someone_in_the_crowd.mp3"
-          },
-          {
-            "type": "line",
-            "character": "Someone else in the Crowd",
-            "text": "(sarcastically) Let's see if Elijah comes and pulls Him off that cross!",
-            "audioFile": "audio/passion/0131_someone_else_in_the_crowd.mp3"
+            "text": "He is calling for Elijah!"
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(exhausted, looking up): Father, into your hands I commit My Spirit.",
-            "audioFile": "audio/passion/0132_jesus.mp3"
+            "text": "I am Thirsty"
+          },
+          {
+            "type": "direction",
+            "text": "Someone from the Crowd runs up with a sponge on a stick, pours wine vinegar on it and offers it to Jesus."
+          },
+          {
+            "type": "line",
+            "character": "Someone in the Crowd",
+            "text": "(sarcastically) Now leave Him alone and Let's see if Elijah comes and pulls Him off that cross!"
+          },
+          {
+            "type": "line",
+            "character": "Jesus",
+            "text": "(exhausted, looking up): Father, into your hands I commit My Spirit."
           },
           {
             "type": "direction",
             "text": "Jesus drops his head and relaxes, He is dead. Lighting flashes and thunder rolls. The Roman guards now stand up, and everyone stares at Jesus."
           },
           {
-            "type": "line",
-            "character": "Centurion",
-            "text": "(Now humbled by what he has witnessed, takes off his helmet) Truly this was the Son of God!",
-            "audioFile": "audio/passion/0133_centurion.mp3"
+            "type": "direction",
+            "text": "Roman guard or Centurion uses a spear to puncture a gallon ziplock filled with blood that is behind Jesus (between Jesus and the post). When it is punctured, Jesus will push against it to allow the blood to spray out."
           },
           {
-            "type": "direction",
-            "text": "All Guards, 1 on each side, the other 3 in front, take Jesus off the cross. He falls into the 3 guards. At this same time Mary is moving towards Jesus with her arms extended. As the guards get him down, they turn toward Mary, she kneels down, and they place Jesus in her arms."
+            "type": "line",
+            "character": "Centurion",
+            "text": "(Now humbled by what he has witnessed, takes off his helmet) Truly this was the Son of God!"
           },
           {
             "type": "direction",
@@ -1537,13 +1535,70 @@ window.SCRIPTS = {
           },
           {
             "type": "direction",
-            "text": "Two Men from the Disciples pick up Jesus and carry Him to the tomb, followed by the guards and the crowd. The tomb has been dark, but once the music is over the lights on the tomb come on. They will place Him in the tomb. The guards then roll the stone to seal the tomb. The Centurion motions to 2 guards to stand watch. At this point all of the Cast, except the 2 guards at the tomb will move to the back of the Chapel area. The Narrator asks retreatants to sit on the benches."
+            "text": "Pilate is at the edge of the crowd and when the singing ends Joseph of Arimathea approaches him with 4 men and a mat (blanket)."
+          },
+          {
+            "type": "line",
+            "character": "Joseph of Arimathea",
+            "text": "Pilate, May I have the body of Jesus?"
+          },
+          {
+            "type": "line",
+            "character": "Pilate",
+            "text": "What are your plans for Him?"
+          },
+          {
+            "type": "line",
+            "character": "Joseph of Arimathea",
+            "text": "I have a new tomb where I want Him to lay."
+          },
+          {
+            "type": "line",
+            "character": "Pilate",
+            "text": "(to Joseph) Come (they both walk to the Roman Guards)"
+          },
+          {
+            "type": "line",
+            "character": "Pilate",
+            "text": "(to the guards) Is the one called Jesus dead?"
+          },
+          {
+            "type": "line",
+            "character": "Centurion",
+            "text": "Yes, He is."
+          },
+          {
+            "type": "line",
+            "character": "Pilate",
+            "text": "Give this man the body of the King of the Jews and see to his wishes"
+          },
+          {
+            "type": "line",
+            "character": "Joseph of Arimathea",
+            "text": "Take Jesus down and place Him on this mat."
+          },
+          {
+            "type": "direction",
+            "text": "When Jesus is on the mat (blanket) the four men lift each of the corners. Joseph of Arimathea leads the four men, followed by the Roman Guards and the women (Marys) through the crowd to the tomb. Jesus is placed in the tomb and the guards are stationed outside (the women are observing what has happened)"
           },
           {
             "type": "line",
             "character": "Narrator",
-            "text": "I want you to stop and consider all you've seen tonight. Jesus showed us how to serve by bending down and washing his disciples' feet. He showed the power of prayer in connecting his will to the Father in the garden. He showed us compassion in seeking no revenge in Judas' betrayal. He demonstrated grace and mercy in crying out for the forgiveness of those who abused him. He displayed the extravagant love of God in laying down his life for every one of us. I want to invite you tonight to believe. Believe that Jesus Christ loves you and gave himself for you. Believe that Jesus Christ has wiped out every bit of sin, shame, regret, and hurt you've experienced, removing it and nailing it to the cross. True redemption is available to you through the blood of Jesus Christ, the full forgiveness of your sins. For now, there is NO condemnation for those who are in Christ Jesus. Each of you should have received a nail. You now have an opportunity to nail it to this cross. In your lanyard, you also have an extra name tag in the middle. When I pray, I'm going to invite each of you to nail your cross and your nametag to the cross. This may be a reminder for you of when you nailed your sin, your brokenness, and your identity apart from Jesus to the cross. Tonight might be the first time you've ever made that decision. If you're not ready tonight, you can keep your name tag and if you later decide to do so, the cross will be available, and you can place your name tag on the cross then.",
-            "audioFile": "audio/passion/0134_narrator.mp3"
+            "text": "I want you to stop and consider all you've seen tonight. Jesus showed us how to serve by bending down and washing his disciples' feet. He showed the power of prayer in connecting his will to the Father in the garden. He showed us compassion in seeking no revenge in Judas' betrayal. He demonstrated grace and mercy in crying out for the forgiveness of those who abused him. He displayed the extravagant love of God in laying down his life for every one of us."
+          },
+          {
+            "type": "line",
+            "character": "Narrator",
+            "text": "I want to invite you tonight to believe. Believe that Jesus Christ loves you and gave himself for you. Believe that Jesus Christ has wiped out every bit of sin, shame, regret, and hurt you've experienced, removing it and nailing it to the cross. True redemption is available to you through the blood of Jesus Christ, the full forgiveness of your sins. For now, there is NO condemnation for those who are in Christ Jesus."
+          },
+          {
+            "type": "direction",
+            "text": "Crowd is lead past the tomb towards the next activity."
+          },
+          {
+            "type": "line",
+            "character": "Narrator",
+            "text": "Each of you should have received a nail. You now have an opportunity to nail it to this cross. In your lanyard, you also have an extra name tag in the middle. When I pray, I'm going to invite each of you to nail your cross and your nametag to the cross. This may be a reminder for you of when you nailed your sin, your brokenness, and your identity apart from Jesus to the cross. Tonight might be the first time you've ever made that decision. If you're not ready tonight, you can keep your name tag and if you later decide to do so, the cross will be available, and you can place your name tag on the cross then."
           },
           {
             "type": "direction",
