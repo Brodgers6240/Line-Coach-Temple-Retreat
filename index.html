@@ -717,6 +717,8 @@ function resumePlayback(item, btn) {
 async function startPlayback(item, btn) {
   STATE.playback = { status: 'playing' };
   if (btn) btn.textContent = '■ Pause';
+  const startedAt = Date.now();
+  const startedIdx = STATE.idx;
   let played = false;
   if (item.audioFile) {
     played = await playAudioFile(item.audioFile);
@@ -729,7 +731,12 @@ async function startPlayback(item, btn) {
   }
   STATE.playback = { status: 'idle' };
   if (btn) btn.textContent = '▶ Play again';
-  if (STATE.autoAdvance) advance();
+  // If the user already moved on, do nothing.
+  if (STATE.idx !== startedIdx) return;
+  // If playback ended almost instantly the audio failed to load/play. Don't
+  // auto-advance (that would race through several lines); let the user tap Play again.
+  const quickFail = (Date.now() - startedAt) < 400;
+  if (STATE.autoAdvance && !quickFail) advance();
 }
 
 function showHeard(item, diff) {

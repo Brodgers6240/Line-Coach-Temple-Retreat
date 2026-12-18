@@ -104,13 +104,16 @@ VOICES = {
     "Someone else in the Crowd": "en-US-AndrewNeural",
 
     # ----- Seven Deadly Sins -----
-    "Envy":                      "en-US-DavisNeural",     # sly, needling male
-    "Gluttony":                  "en-US-TonyNeural",      # jovial, indulgent male
-    "Sloth":                     "en-US-JasonNeural",     # slow, drawling male
+    "Envy":                      "en-AU-WilliamNeural",     # sly, needling male
+    "Gluttony":                  "en-US-GuyNeural",      # jovial, indulgent male
+    "Sloth":                     "en-NZ-MitchellNeural",     # slow, drawling male
     "Pride":                     "en-US-BrianNeural",     # smug, showy male
     "Lust":                      "en-US-SteffanNeural",   # smooth, glib male
     "Greed":                     "en-GB-ThomasNeural",    # eager, grasping male
     "Wrath":                     "en-NG-AbeoNeural",      # loud, booming male
+
+    # ----- Passion Rev 3 -----
+    "Joseph of Arimathea":       "en-IE-ConnorNeural",    # gentle, dignified male
 }
 DEFAULT_VOICE = "en-US-GuyNeural"
 
