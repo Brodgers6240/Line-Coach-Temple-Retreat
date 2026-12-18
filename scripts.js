@@ -1456,8 +1456,7 @@ window.SCRIPTS = {
           {
             "type": "line",
             "character": "Roman Guards",
-            "text": "(just to the side of the cross, circled up examining the purple cloth that was on Jesus in scene 4) This is a fine piece of Linen; let's not split it up between us, but let's cast lots for it...the winner takes it all.",
-            "audioFile": "audio/passion/0123_roman_guards.mp3"
+            "text": "(just to the side of the cross, circled up examining the purple cloth that was on Jesus in scene 4) This is a fine piece of Linen; let's not split it up between us, but let's cast lots for it...the winner takes it all."
           },
           {
             "type": "direction",
@@ -1466,38 +1465,32 @@ window.SCRIPTS = {
           {
             "type": "line",
             "character": "Caiaphas and Crowd",
-            "text": "(shouting at Jesus, throwing their arms at Him in disgust) You were going to destroy the temple in 3 days and rebuild it...then save yourself. If you are the Son of God, come down off the cross and save yourself. He saved others but He can't save Himself...doesn't look much like a king to me. If He is the Son of God, come down off that cross then we'll know you're the Son of God.",
-            "audioFile": "audio/passion/0124_caiaphas_and_crowd.mp3"
+            "text": "(shouting at Jesus, throwing their arms at Him in disgust) You were going to destroy the temple in 3 days and rebuild it...then save yourself. If you are the Son of God, come down off the cross and save yourself. He saved others but He can't save Himself...doesn't look much like a king to me. If He is the Son of God, come down off that cross then we'll know you're the Son of God."
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(looking down at His mom and John) Woman, here is your son and here is your mother.",
-            "audioFile": "audio/passion/0125_jesus.mp3"
+            "text": "(looking down at His mom and John) Woman, here is your son and here is your mother."
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(head lifted) Father forgive them, for they know not what they do.",
-            "audioFile": "audio/passion/0126_jesus.mp3"
+            "text": "(head lifted) Father forgive them, for they know not what they do."
           },
           {
             "type": "line",
             "character": "Thief #2",
-            "text": "(shouting sarcastically) Are you not the Christ? Save yourself and us!",
-            "audioFile": "audio/passion/0127_thief_2.mp3"
+            "text": "(shouting sarcastically) Are you not the Christ? Save yourself and us!"
           },
           {
             "type": "line",
             "character": "Thief #1",
-            "text": "(Responding to Thief # 2) Do you not even fear God? We are suffering justly, for we are receiving what we deserve for our deeds; this man has done nothing wrong. (to Jesus) Jesus, remember me when You come into Your Kingdom!",
-            "audioFile": "audio/passion/0128_thief_1.mp3"
+            "text": "(Responding to Thief # 2) Do you not even fear God? We are suffering justly, for we are receiving what we deserve for our deeds; this man has done nothing wrong. (to Jesus) Jesus, remember me when You come into Your Kingdom!"
           },
           {
             "type": "line",
             "character": "Jesus",
-            "text": "(to Thief # 1) Truly I say to you, today you shall be with Me in Paradise! (pauses, looks up) My God, My God, why have you forsaken me?",
-            "audioFile": "audio/passion/0129_jesus.mp3"
+            "text": "(to Thief # 1) Truly I say to you, today you shall be with Me in Paradise! (pauses, looks up) My God, My God, why have you forsaken me?"
           },
           {
             "type": "line",
